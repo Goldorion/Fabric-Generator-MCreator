@@ -1,5 +1,8 @@
 # Changelogs:
 
+## 2026.3-2.10.3
+- [Bugfix] Some other minor fixes and improvements
+
 ## 2026.3-2.10.2
 - [Bugfix #626] Many places still caused build errors due to the snapshot's breaking changes
 - [Bugfix] Mods with no access wideners could not launch the game
