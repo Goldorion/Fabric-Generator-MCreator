@@ -44,12 +44,12 @@ public class ${JavaModName} implements ModInitializer {
 		<#if types.configuredfeatures?has_content>${JavaModName}Features.load();</#if>
 		<#if types.particles?has_content>${JavaModName}ParticleTypes.load();</#if>
 		<#if types.fluids?has_content>${JavaModName}Fluids.load();</#if>
-		<#if types.livingentities?has_content>${JavaModName}Entities.load();</#if>
-		<#if types.blocks?has_content>${JavaModName}Blocks.load();</#if>
-		<#if types.blockentities?has_content>${JavaModName}BlockEntities.load();</#if>
+		<#if types.base_entities?has_content>${JavaModName}Entities.load();</#if>
+		<#if types.base_blocks?has_content>${JavaModName}Blocks.load();</#if>
+		<#if types.base_blockentities?has_content>${JavaModName}BlockEntities.load();</#if>
 		<#if types.blocks?filter(e -> e.isSign())?size != 0>${JavaModName}WoodTypes.load();</#if>
 		<#if types.attributes?has_content>${JavaModName}Attributes.load();</#if>
-		<#if types.items?has_content>${JavaModName}Items.load();</#if>
+		<#if types.base_items?has_content>${JavaModName}Items.load();</#if>
 		<#if types.biomes?filter(e -> e.hasVines() || e.hasFruits())?size != 0>${JavaModName}BiomeDecorators.load();</#if>
 		<#if types.biomes?filter(e -> e.spawnBiome || e.spawnInCaves || e.spawnBiomeNether)?size != 0>${JavaModName}Biomes.load();</#if>
 		<#if types.dimensions?filter(e -> e.hasDimensionTriggers() || e.enablePortal)?size != 0>${JavaModName}Dimensions.load();</#if>
