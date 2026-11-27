@@ -79,6 +79,8 @@ package ${package}.client.particle;
 
 		<#if data.animate>
 		this.setSpriteFromAge(spriteSet);
+		<#else>
+		this.setSprite(spriteSet.get(this.random));
 		</#if>
 	}
 
