@@ -1,6 +1,7 @@
 # Changelogs:
 
 ## 2026.3-2.10.3
+- [Bugfix] Set weather to rain procedure block started rain even when set to false
 - [Bugfix] Some other minor fixes and improvements
 
 ## 2026.3-2.10.2
