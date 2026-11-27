@@ -75,10 +75,6 @@ base_types:
   - type: item
     condition: hasIgniter()
 
-tags:
-  - tag: BLOCKS:minecraft:overworld_carver_replaceables
-    entryprovider: getWorldgenBlocks()
-
 localizationkeys:
   - key: item.@modid.@registryname
     mapto: igniterName
