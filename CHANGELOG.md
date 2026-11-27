@@ -2,6 +2,7 @@
 
 ## 2026.3-2.10.3
 - Improved RAM consumption of entity GUI component
+- [Bugfix #633] Custom blocks and solid plants were not motion blocking, breaking ore generation around them
 - [Bugfix #635] GUI procedure blocks caused procedures to fail generate code
 - [Bugfix] Set weather to rain procedure block started rain even when set to false
 - [Bugfix] Random particle from tiled texture did not work correctly
