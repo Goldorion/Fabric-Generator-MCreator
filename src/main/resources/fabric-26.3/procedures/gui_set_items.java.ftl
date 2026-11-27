@@ -1,5 +1,5 @@
 <#include "mcitems.ftl">
-<#if types.guis?has_content>
+<#if w.hasElementsOfType("gui")>
 <@head>if (${input$entity} instanceof Player _player && _player.containerMenu instanceof ${JavaModName}Menus.MenuAccessor _menu) {</@head>
 	ItemStack _setstack${cbi} = ${mappedMCItemToItemStackCode(input$item, 1)}.copy();
 	_setstack${cbi}.setCount(${opt.toInt(input$amount)});
