@@ -1,6 +1,7 @@
 # Changelogs:
 
 ## 2026.3-2.10.3
+- Improved RAM consumption of entity GUI component
 - [Bugfix] Set weather to rain procedure block started rain even when set to false
 - [Bugfix] Random particle from tiled texture did not work correctly
 - [Bugfix] Some other minor fixes and improvements
