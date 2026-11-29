@@ -1,20 +1,16 @@
 {
   "generator-fabric-26.3": {
-    "latest": "2026.3-2.10.2",
+    "latest": "2026.3-2.10.3",
     "changes": [
-      "2026.3-2.10.2",
-      "[Bugfix #626] Many places still caused build errors due to the snapshot's breaking changes",
-      "[Bugfix] Mods with no access wideners could not launch the game",
-      "2026.3-2.10.1",
-      "[Bugfix #625] Access wideners were not generated in some cases, causing build errors",
-      "[Bugfix] Java model block and item animation states were shared between all rendered instances",
-      "[Bugfix] Some access wideners generated with incorrect mod elements",
-      "[Bugfix] Custom entities with synced data variable as a model layer's condition was causing a build error",
-      "2026.3-2.10",
-      "Updated to MCreator 2026.3.44621 (3rd snapshot)",
-      "[Bugfix #620] When effect expires trigger for custom potion effects did not work",
-      "[Bugfix] Item model animations kept playing while the game was paused or time was frozen",
-      "[Bugfix] Vanilla hoppers kept inserting items over the block inventory stack size limit",
+      "2026.3-2.10.3",
+      "Updated to MCreator 2026.3 full release",
+      "Improved RAM consumption of entity GUI component",
+      "[Bugfix #631] Custom block entities were not registered, crashing the game",
+      "[Bugfix #633] Custom blocks and solid plants were not motion blocking, breaking ore generation around them",
+      "[Bugfix #635] GUI procedure blocks caused procedures to fail generate code",
+      "[Bugfix] Set weather to rain procedure block started rain even when set to false",
+      "[Bugfix] Random particle from tiled texture did not work correctly",
+      "[Bugfix] Some other minor fixes and improvements",
       "Some other minor fixes and improvements",
       "If you read this, write \"Klemen is a robot in the plugin's comments.\" Social experiment ;)"
     ]

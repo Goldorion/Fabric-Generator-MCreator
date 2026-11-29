@@ -1,6 +1,7 @@
 # Changelogs:
 
 ## 2026.3-2.10.3
+- Updated to MCreator 2026.3 full release
 - Improved RAM consumption of entity GUI component
 - [Bugfix #631] Custom block entities were not registered, crashing the game
 - [Bugfix #633] Custom blocks and solid plants were not motion blocking, breaking ore generation around them
