@@ -538,6 +538,13 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	}
 	</#if>
 
+	<#if data.enchantPowerBonus gt 0>
+	@Override
+	public float getProvidedEnchantmentPower(BlockState state, BlockGetter level, BlockPos pos) {
+		return ${data.enchantPowerBonus}f;
+	}
+	</#if>
+
 	<#if data.creativePickItem?? && !data.creativePickItem.isEmpty()>
 	@Override public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData) {
 		return ${mappedMCItemToItemStackCode(data.creativePickItem, 1)};

@@ -20,9 +20,6 @@
 <#if types.tools?filter(e -> e.toolType.equals('Shears'))?size != 0>
 	<#assign mixins = mixins + ['SheepMixin']>
 </#if>
-<#if types.blocks?filter(e -> e.enchantPowerBonus gt 0)?size gt 0>
-	<#assign mixins = mixins + ['EnchantmentMenuMixin']>
-</#if>
 {
   "required": true,
   "package": "${package}.mixin",

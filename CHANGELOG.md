@@ -1,5 +1,8 @@
 # Changelogs:
 
+## 2026.3-2.10.4
+- Replace a custom mixin by Fabric's system
+
 ## 2026.3-2.10.3
 - Updated to MCreator 2026.3 full release
 - Improved RAM consumption of entity GUI component
