@@ -2,6 +2,10 @@
 
 ## 2026.3-2.10.4
 - Improve the generated code
+- Updated minimal Fabric Loader version to 0.20.1
+- Updated to Fabric API 0.170.0
+- [Bugfix #640] Plants don't generate
+- [Bugfix #641] Ore Generation still doesn't work
 
 ## 2026.3-2.10.3
 - Updated to MCreator 2026.3 full release
