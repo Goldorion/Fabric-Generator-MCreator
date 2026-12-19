@@ -21,12 +21,21 @@ base_types:
   - type: enumextension
     condition: "mobBehaviourType %= Raider"
 
+global_templates:
+# Mixins
+  - template: livingentity/monster_room_feature_mixin.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/mixin/MonsterRoomFeatureMixin.java"
+    condition: "${livingentities?filter(e -> e.spawnInDungeons)?size != 0}"
+
+unmodifiable_ai_bases: [ Bat, MagmaCube, Slime ]
+
 fragments:
   - type: accesstransformer
     condition: "${livingentities?filter(e -> e.spawnInDungeons)?size != 0}"
     content: accessible method net/minecraft/world/level/levelgen/feature/MonsterRoomFeature randomEntityId (Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/entity/EntityType;
-
-unmodifiable_ai_bases: [ Bat, MagmaCube, Slime ]
+  - type: mixin
+    condition: "${livingentities?filter(e -> e.spawnInDungeons)?size != 0}"
+    content: [ MonsterRoomFeatureMixin ]
 
 tags:
   - tag: ENTITIES:minecraft:raiders

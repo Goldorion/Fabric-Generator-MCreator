@@ -3,13 +3,3 @@ global_templates:
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameEntities.java"
   - template: elementinits/entityrenderers.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameEntityRenderers.java"
-
-# Mixins
-  - template: livingentity/monster_room_feature_mixin.java.ftl
-    name: "@SRCROOT/@BASEPACKAGEPATH/mixin/MonsterRoomFeatureMixin.java"
-    condition: "${types.livingentities?filter(e -> e.spawnInDungeons)?size != 0}"
-
-fragments:
-  - type: mixin
-    condition: "${types.livingentities?filter(e -> e.spawnInDungeons)?size != 0}"
-    content: [ MonsterRoomFeatureMixin ]
