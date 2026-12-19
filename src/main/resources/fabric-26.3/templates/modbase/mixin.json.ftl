@@ -1,6 +1,6 @@
 <#assign mixins = ['LivingEntityMixin', 'PlayerMixin', 'ItemStackMixin', 'BlockItemMixin', 'BoneMealItemMixin', 'CommandsMixin', 'ExperienceOrbMixin']>
 <#assign client_mixins = []>
-<#if fragments != null && fragments.mixin != null>
+<#if (fragments.mixin)??>
 <#list fragments.mixin as mixin>
     <#if mixin?starts_with("cmix")>
         <#assign client_mixins = client_mixins + [mixin?replace("cmix", "")]>
