@@ -1,25 +1,12 @@
 <#assign mixins = ['LivingEntityMixin', 'PlayerMixin', 'ItemStackMixin', 'BlockItemMixin', 'BoneMealItemMixin', 'CommandsMixin', 'ExperienceOrbMixin']>
 <#assign client_mixins = []>
-<#if types.biomes?filter(e -> e.spawnBiome || e.spawnInCaves || e.spawnBiomeNether)?size != 0>
-  <#assign mixins = mixins + ['NoiseGeneratorSettingsMixin', 'BiomeSourcePresetMixin']>
-</#if>
-<#if types.items?has_content>
-	<#assign mixins = mixins + ['RepairItemRecipeMixin']>
-	<#assign mixins = mixins + ['ServerPlayerMixin']>
-</#if>
-<#if types.attributes?has_content>
-	<#assign mixins = mixins + ['AttributeSupplierAccessor']>
-</#if>
-<#if types.armors?has_content>
-	<#assign mixins = mixins + ['PiglinAiMixin']>
-	<#assign client_mixins = client_mixins + ['EquipmentLayerRendererMixin']>
-</#if>
-<#if types.livingentities?filter(e -> e.spawnInDungeons)?size != 0>
-	<#assign mixins = mixins + ['MonsterRoomFeatureMixin']>
-</#if>
-<#if types.tools?filter(e -> e.toolType.equals('Shears'))?size != 0>
-	<#assign mixins = mixins + ['SheepMixin']>
-</#if>
+<#list fragments.mixin as mixin>
+    <#if mixin?starts_with("cmix")>
+        <#assign client_mixins = client_mixins + [mixin?replace("cmix", "")]>
+    <#else>
+        <#assign mixins = mixins + [mixin]>
+    </#if>
+</#list>
 {
   "required": true,
   "package": "${package}.mixin",

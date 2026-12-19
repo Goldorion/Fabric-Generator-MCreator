@@ -47,6 +47,9 @@ fragments:
   - type: accesstransformer
     condition: "${tools?filter(e -> e.toolType.equals('Fishing rod'))?size != 0}"
     content: extendable method net/minecraft/world/entity/projectile/FishingHook shouldStopFishing (Lnet/minecraft/world/entity/player/Player;)Z
+  - type: mixin
+    condition: "${tools?filter(e -> e.toolType.equals('Shears'))?size != 0}"
+    content: [ SheepMixin ]
 
 tags:
   - tag: ITEMS:minecraft:pickaxes
