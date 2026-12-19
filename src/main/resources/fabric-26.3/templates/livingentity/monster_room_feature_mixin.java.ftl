@@ -30,7 +30,7 @@ public abstract class MonsterRoomFeatureMixin {
 	private static void injectCustomEntity(CallbackInfo ci) {
 		List<EntityType<?>> entities = new ArrayList<>(Arrays.asList(MOBS));
         <#list livingentities?filter(e -> e.spawnInDungeons) as livingentity>
-            entities.add(${JavaModName}Entities.${entity.getModElement().getRegistryNameUpper()});
+            entities.add(${JavaModName}Entities.${livingentity.getModElement().getRegistryNameUpper()});
         </#list>
 		MOBS = entities.toArray(new EntityType[0]);
 	}
