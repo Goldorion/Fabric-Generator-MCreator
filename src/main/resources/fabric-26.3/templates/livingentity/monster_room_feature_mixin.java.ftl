@@ -16,27 +16,24 @@
  # along with Fabric-Generator-MCreator. If not, see <https://www.gnu.org/licenses/>.
 -->
 <#-- @formatter:off -->
-<#compress>
 package ${package}.mixin;
 
 import org.spongepowered.asm.mixin.Mutable;
 
+<@javacompress>
 @Mixin(MonsterRoomFeature.class)
 public abstract class MonsterRoomFeatureMixin {
-
 	@Shadow @Final @Mutable
 	private static EntityType<?>[] MOBS;
 
 	@Inject(method = "<clinit>", at = @At("TAIL"))
 	private static void injectCustomEntity(CallbackInfo ci) {
 		List<EntityType<?>> entities = new ArrayList<>(Arrays.asList(MOBS));
-        <#list entities as entity>
-        <#if entity.getModElement().getTypeString() == "livingentity" && entity.spawnInDungeons>
-        entities.add(${JavaModName}Entities.${entity.getModElement().getRegistryNameUpper()});
-        </#if>
+        <#list livingentities?filter(e -> e.spawnInDungeons) as livingentity>
+            entities.add(${JavaModName}Entities.${entity.getModElement().getRegistryNameUpper()});
         </#list>
 		MOBS = entities.toArray(new EntityType[0]);
 	}
 }
-</#compress>
+</@javacompress>
 <#-- @formatter:on -->
