@@ -1,5 +1,6 @@
 <#assign mixins = ['LivingEntityMixin', 'PlayerMixin', 'ItemStackMixin', 'BlockItemMixin', 'BoneMealItemMixin', 'CommandsMixin', 'ExperienceOrbMixin']>
 <#assign client_mixins = []>
+<#if fragments.mixin != null>
 <#list fragments.mixin as mixin>
     <#if mixin?starts_with("cmix")>
         <#assign client_mixins = client_mixins + [mixin?replace("cmix", "")]>
@@ -7,6 +8,7 @@
         <#assign mixins = mixins + [mixin]>
     </#if>
 </#list>
+</#if>
 {
   "required": true,
   "package": "${package}.mixin",
