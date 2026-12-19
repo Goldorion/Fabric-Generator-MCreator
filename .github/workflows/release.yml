@@ -1,0 +1,71 @@
+name: Release
+
+permissions:
+  checks: write
+  contents: write
+
+on:
+  workflow_dispatch:
+
+  workflow_run:
+    workflows: ["Build and test"]
+    types:
+      - completed
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && contains(github.event.workflow_run.head_commit.message, 'Release'))
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25.0.5.1'
+          distribution: 'jetbrains'
+          java-package: 'jdk+jcef'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Read properties
+        id: props
+        run: |
+          MCREATOR_VERSION=$(grep -E '^mcreatorVersion=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
+          PLUGIN_VERSION=$(grep -E '^pluginVersion=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
+          MC_VERSION=$(grep -E '^mcVersion=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
+
+          echo "tag=${MC_VERSION}-${MCREATOR_VERSION}-${PLUGIN_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "name=${PLUGIN_VERSION} - MCreator ${MCREATOR_VERSION}" >> "$GITHUB_OUTPUT"
+      - name: Extract latest changelog from CHANGELOG.md
+        run: |
+          awk '
+            /^## / { if (found) exit; found=1; next }
+            found { print }
+          ' CHANGELOG.md | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' > latest_changelog.md
+
+          echo "--- Latest changelog ---"
+          cat latest_changelog.md
+      - name: Build release
+        run: gradle build
+      - name: Find zip
+        id: zip
+        run: |
+          FILE=$(ls build/libs/*.zip | head -n 1)
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.props.outputs.tag }}
+          name: ${{ steps.props.outputs.name }}
+          target_commitish: ${{ github.event.workflow_run.head_sha || github.sha }}
+          body_path: latest_changelog.md
+          generate_release_notes: true
+          files: ${{ steps.zip.outputs.file }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
