@@ -59,6 +59,9 @@ fragments:
   - type: accesstransformer
     condition: "${biomes?filter(e -> e.hasVines() || e.hasFruits())?size != 0}"
     content: extendable method net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType <init> (Lcom/mojang/serialization/MapCodec;)V
+  - type: mixin
+    condition: "${biomes?filter(e -> e.spawnBiome || e.spawnInCaves || e.spawnBiomeNether)?size != 0}"
+    content: [ NoiseGeneratorSettingsMixin, BiomeSourcePresetMixin ]
 
 tags:
   - tag: BIOMES:minecraft:has_structure/mineshaft

@@ -567,11 +567,6 @@ templates:
     variables: "model=template_wall_hanging_sign"
     name: "@MODASSETSROOT/models/block/@[getWallRegistryName()].json"
 
-global_templates:
-  - template: elementinits/woodtypes.java.ftl
-    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameWoodTypes.java"
-    condition: "${blocks?filter(e -> e.isSign())?size != 0}"
-
 list_templates:
   - name: "Block states"
     listData: data.getDefinedStates()
@@ -628,10 +623,15 @@ base_types:
     condition: hasBlockItem
   - type: configuredfeature
     condition: generateFeature
-  - type: transformable
-    condition: hasStrippingResult()
   - type: blockentity
     condition: hasInventory
+  - type: feature
+    condition: generateFeature
+
+global_templates:
+  - template: elementinits/woodtypes.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameWoodTypes.java"
+    condition: "${blocks?filter(e -> e.isSign())?size != 0}"
 
 block_base_properties:
   Stairs: [ facing, half, shape, waterlogged ]
@@ -756,8 +756,15 @@ tags:
   - tag: BLOCKS:minecraft:climbable
     condition: isLadder
     entryprovider: getProvidedBlocks()
-  - tag: BLOCKS:minecraft:blocks_motion
-    condition: blocksMotion()
+  - tag: BLOCKS:minecraft:blocks_motion_no_leaves
+    condition:
+      - blocksMotion()
+      - "!blockBase %= Leaves" # leaves are covered by the minecraft:leaves tag
+    entryprovider: getProvidedBlocks()
+  - tag: BLOCKS:minecraft:washed_away_by_fluids
+    condition:
+      - "!blocksMotion()"
+      - "!blockBase %= Sign"
     entryprovider: getProvidedBlocks()
 
   - tag: GAME_EVENTS:minecraft:@registryname_can_listen
