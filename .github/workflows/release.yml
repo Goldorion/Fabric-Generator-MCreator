@@ -39,9 +39,10 @@ jobs:
           MCREATOR_VERSION=$(grep -E '^mcreatorVersion=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
           PLUGIN_VERSION=$(grep -E '^pluginVersion=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
           MC_VERSION=$(grep -E '^mcVersion=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
+          PLUGIN_SHORT="${PLUGIN_VERSION#${MCREATOR_VERSION}-}"
 
-          echo "tag=${MC_VERSION}-${MCREATOR_VERSION}-${PLUGIN_VERSION}" >> "$GITHUB_OUTPUT"
-          echo "name=${PLUGIN_VERSION} - MCreator ${MCREATOR_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${MC_VERSION}-${PLUGIN_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "name=${PLUGIN_SHORT} - MCreator ${MCREATOR_VERSION}" >> "$GITHUB_OUTPUT"
       - name: Extract latest changelog from CHANGELOG.md
         run: |
           awk '
