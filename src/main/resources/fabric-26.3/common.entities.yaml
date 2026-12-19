@@ -7,9 +7,9 @@ global_templates:
 # Mixins
   - template: livingentity/monster_room_feature_mixin.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/mixin/MonsterRoomFeatureMixin.java"
-    condition: "${livingentities?filter(e -> e.spawnInDungeons)?size != 0}"
+    condition: "${types.livingentities?filter(e -> e.spawnInDungeons)?size != 0}"
 
 fragments:
   - type: mixin
-    condition: "${livingentities?filter(e -> e.spawnInDungeons)?size != 0}"
+    condition: "${types.livingentities?filter(e -> e.spawnInDungeons)?size != 0}"
     content: [ MonsterRoomFeatureMixin ]

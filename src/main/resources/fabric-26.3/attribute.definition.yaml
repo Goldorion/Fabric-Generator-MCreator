@@ -1,8 +1,14 @@
 global_templates:
   - template: elementinits/attributes.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameAttributes.java"
+
+# Mixins
   - template: mixin/attributesupplieraccessor.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/mixin/AttributeSupplierAccessor.java"
+
+fragments:
+  - type: mixin
+    content: [ AttributeSupplierAccessor ]
 
 localizationkeys:
   - key: attribute.@modid.@registryname

@@ -11,16 +11,15 @@ templates:
     name: "@MODDATAROOT/worldgen/placed_feature/@registryname.json"
     condition: hasPlacedFeature()
 
-# Templates for custom structure feature
+base_types:
+  - feature
+  - type: configuredfeature
+    condition: hasConfiguredFeature()
+
+# Template for custom structure feature
 global_templates:
   - template: feature/structure_feature.java.ftl
     writer: java
     condition: "${features?filter(e -> e.getModElement().getMetadata('has_nbt_structure')??)?size != 0}"
     name: "@SRCROOT/@BASEPACKAGEPATH/world/features/StructureFeature.java"
     hidden: true
-
-base_types:
-  - type: configuredfeature
-    condition: hasConfiguredFeature()
-  - type: feature
-    condition: hasGenerationConditions()
