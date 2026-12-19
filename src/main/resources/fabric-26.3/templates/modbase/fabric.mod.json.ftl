@@ -40,7 +40,7 @@
   "accessWidener": "META-INF/${modid}.classtweaker",
   </#if>
   "depends": {
-	"fabricloader": ">=0.19.5",
+	"fabricloader": ">=0.20.1",
 	"minecraft": "~${generator.getGeneratorMinecraftVersion()}",
 	"java": ">=25",
 	"fabric-api": "*"<#if settings.getRequiredMods()?has_content>,</#if>

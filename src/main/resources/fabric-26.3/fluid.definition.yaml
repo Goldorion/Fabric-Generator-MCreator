@@ -19,6 +19,11 @@ templates:
     writer: json
     name: "@MODASSETSROOT/models/block/@registryname.json"
 
+base_types:
+  - block
+  - type: item
+    condition: generateBucket
+
 global_templates:
   - template: elementinits/fluids.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameFluids.java"
@@ -33,6 +38,12 @@ global_templates:
     condition: "${fluids?filter(e -> e.type.equals('LAVA'))?size != 0}"
     name: "@RESROOT/data/minecraft/tags/fluid/lava.json"
 
+fragments:
+  - type: accesstransformer
+    content:
+      - accessible field net/minecraft/world/item/BucketItem content Lnet/minecraft/world/level/material/Fluid;
+      - accessible field net/minecraft/world/level/block/LiquidBlock fluid Lnet/minecraft/world/level/material/FlowingFluid;
+
 localizationkeys:
   - key: fluid.@modid.@registryname
     mapto: name
@@ -43,17 +54,6 @@ localizationkeys:
     condition: generateBucket
   - fromlist: data.getFixedSpecialInformation()
     key: item.@modid.@registryname_bucket.description_@item_index
-
-base_types:
-  - block
-  - type: item
-    condition: generateBucket
-
-fragments:
-  - type: accesstransformer
-    content: accessible field net/minecraft/world/item/BucketItem content Lnet/minecraft/world/level/material/Fluid;
-  - type: accesstransformer
-    content: accessible field net/minecraft/world/level/block/LiquidBlock fluid Lnet/minecraft/world/level/material/FlowingFluid;
 
 tags:
   - tag: BLOCKS:minecraft:replaceable
