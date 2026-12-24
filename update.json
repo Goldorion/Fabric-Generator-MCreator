@@ -1,16 +1,15 @@
 {
   "generator-fabric-26.3": {
-    "latest": "2026.3-2.10.3",
+    "latest": "2026.3-2.10.4",
     "changes": [
-      "2026.3-2.10.3",
-      "Updated to MCreator 2026.3 full release",
-      "Improved RAM consumption of entity GUI component",
-      "[Bugfix #631] Custom block entities were not registered, crashing the game",
-      "[Bugfix #633] Custom blocks and solid plants were not motion blocking, breaking ore generation around them",
-      "[Bugfix #635] GUI procedure blocks caused procedures to fail generate code",
-      "[Bugfix] Set weather to rain procedure block started rain even when set to false",
-      "[Bugfix] Random particle from tiled texture did not work correctly",
-      "[Bugfix] Some other minor fixes and improvements",
+      "Updated minimal Fabric Loader version to 0.20.1",
+      "Updated to Fabric API 0.170.0",
+      "Improved the generated code",
+      "Marked the generator as stable",
+      "[Bugfix #640] Plants don't generate",
+      "[Bugfix #641] Ore Generation still doesn't work",
+      "[Bugfix #643] Custom skybox and sun and moon textures crashed the game",
+      "[Bugfix] Custom 26.1.2 java models could no longer be used",
       "Some other minor fixes and improvements",
       "If you read this, write \"Klemen is a robot in the plugin's comments.\" Social experiment ;)"
     ]
