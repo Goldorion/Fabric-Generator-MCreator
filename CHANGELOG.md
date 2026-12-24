@@ -7,6 +7,7 @@
 - Marked the generator as stable
 - [Bugfix #640] Plants don't generate
 - [Bugfix #641] Ore Generation still doesn't work
+- [Bugfix #643] Custom skybox and sun and moon textures crashed the game
 - [Bugfix] Custom 26.1.2 java models could no longer be used
 - Some other minor fixes and improvements
 

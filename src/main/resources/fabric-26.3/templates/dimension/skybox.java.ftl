@@ -35,14 +35,17 @@ public class ${JavaModName}SkyboxRenderer {
 				= ResourceKey.create(Registries.DIMENSION, Identifier.parse("${modid}:${dimension.getModElement().getRegistryName()}"));
 		</#if>
 		<#if dimension.enableCustomSkyboxTextures>
+			private static AbstractTexture ${dimension.getModElement().getRegistryNameUpper()}_SKYBOX_TEXTURE;
 			private static final Identifier ${dimension.getModElement().getRegistryNameUpper()}_SKYBOX
 				= Identifier.parse("${modid}:textures/skybox/${dimension.getModElement().getRegistryName()}.png");
 		</#if>
 		<#if dimension.enableCustomSunMoonTextures>
+            private static AbstractTexture ${dimension.getModElement().getRegistryNameUpper()}_SUN_TEXTURE;
 			private static final Identifier ${dimension.getModElement().getRegistryNameUpper()}_SUN
 				= Identifier.parse("${modid}:textures/${dimension.sunTexture}.png");
 			private static final Identifier ${dimension.getModElement().getRegistryNameUpper()}_MOON
 				= Identifier.parse("${modid}:textures/${dimension.moonTexture}.png");
+            private static AbstractTexture ${dimension.getModElement().getRegistryNameUpper()}_MOON_TEXTURE;
 		</#if>
 	</#list>
 
@@ -52,20 +55,49 @@ public class ${JavaModName}SkyboxRenderer {
 		if (skyboxBuffer == null) skyboxBuffer = buildSkyboxBuffer();
 	}
 
+	private static void initTextures() {
+        Minecraft mc = Minecraft.getInstance();
+        
+        <#list dimensions as dimension>
+            <#if dimension.enableCustomSkyboxTextures>
+            if (${dimension.getModElement().getRegistryNameUpper()}_SKYBOX_TEXTURE == null)
+                ${dimension.getModElement().getRegistryNameUpper()}_SKYBOX_TEXTURE = mc.getTextureManager().getTexture(${dimension.getModElement().getRegistryNameUpper()}_SKYBOX);
+            </#if>
+	
+            <#if dimension.enableCustomSunMoonTextures>
+            if (${dimension.getModElement().getRegistryNameUpper()}_SUN_TEXTURE == null)
+                ${dimension.getModElement().getRegistryNameUpper()}_SUN_TEXTURE = mc.getTextureManager().getTexture(${dimension.getModElement().getRegistryNameUpper()}_SUN);
+	
+            if (${dimension.getModElement().getRegistryNameUpper()}_MOON_TEXTURE == null)
+                ${dimension.getModElement().getRegistryNameUpper()}_MOON_TEXTURE = mc.getTextureManager().getTexture(${dimension.getModElement().getRegistryNameUpper()}_MOON);
+            </#if>
+        </#list>
+	}
+
 	public static void renderSky() {
-		LevelRenderEvents.START_MAIN.register(context -> {
+		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
+            initTextures();
+            initBuffers();
+        });
+
+		LevelRenderEvents.BEFORE_RENDER_PASS.register(context -> {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.player == null) return;
             PoseStack poseStack = new PoseStack();
+
+            if (mc.player == null) return;
+
             <#list dimensions as dimension>
                 <#if dimension.enableCustomSkyboxTextures || dimension.enableCustomSunMoonTextures>
+                    if (${dimension.getModElement().getRegistryNameUpper()}_SKYBOX_TEXTURE == null || ${dimension.getModElement().getRegistryNameUpper()}_SUN_TEXTURE == null || ${dimension.getModElement().getRegistryNameUpper()}_MOON_TEXTURE == null)
+                        return;
+
                     if (mc.player.level().dimension() == ${dimension.getModElement().getRegistryNameUpper()}) {
                         <#if dimension.enableCustomSkyboxTextures>
-                            renderCustomSkybox(context, poseStack, ${dimension.getModElement().getRegistryNameUpper()}_SKYBOX);
+                            renderCustomSkybox(${dimension.getModElement().getRegistryNameUpper()}_SKYBOX_TEXTURE);
                         </#if>
                         <#if dimension.enableCustomSunMoonTextures>
-                            renderCustomSun(context, poseStack, ${dimension.getModElement().getRegistryNameUpper()}_SUN);
-                            renderCustomMoon(context, poseStack, ${dimension.getModElement().getRegistryNameUpper()}_MOON);
+                            renderCustomSun(context, poseStack, ${dimension.getModElement().getRegistryNameUpper()}_SUN_TEXTURE);
+                            renderCustomMoon(context, poseStack, ${dimension.getModElement().getRegistryNameUpper()}_MOON_TEXTURE);
                         </#if>
                     }
                 </#if>
@@ -73,8 +105,7 @@ public class ${JavaModName}SkyboxRenderer {
 		});
 	}
 
-	public static void renderCustomSun(LevelTerrainRenderContext event, PoseStack poseStack, Identifier textureId) {
-		initBuffers();
+	public static void renderCustomSun(LevelTerrainRenderContext event, PoseStack poseStack, AbstractTexture texture) {
 		Minecraft mc = Minecraft.getInstance();
 		SkyRenderState state = event.levelState().skyRenderState;
 
@@ -96,7 +127,6 @@ public class ${JavaModName}SkyboxRenderer {
 		GpuTextureView color = mc.gameRenderer.mainRenderTarget().getColorTextureView();
 		GpuTextureView depth = mc.gameRenderer.mainRenderTarget().getDepthTextureView();
 		GpuBuffer indexBuffer = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).getBuffer(6);
-		AbstractTexture texture = mc.getTextureManager().getTexture(textureId);
 
 		try (RenderPass renderPass = RenderSystem.getDevice()
 				.createCommandEncoder()
@@ -113,8 +143,7 @@ public class ${JavaModName}SkyboxRenderer {
 		poseStack.popPose();
 	}
 
-	public static void renderCustomMoon(LevelTerrainRenderContext event, PoseStack poseStack, Identifier textureId) {
-		initBuffers();
+	public static void renderCustomMoon(LevelTerrainRenderContext event, PoseStack poseStack, AbstractTexture texture) {
 		Minecraft mc = Minecraft.getInstance();
 		SkyRenderState state = event.levelState().skyRenderState;
 
@@ -136,7 +165,6 @@ public class ${JavaModName}SkyboxRenderer {
 		GpuTextureView color = mc.gameRenderer.mainRenderTarget().getColorTextureView();
 		GpuTextureView depth = mc.gameRenderer.mainRenderTarget().getDepthTextureView();
 		GpuBuffer indexBuffer = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).getBuffer(6);
-		AbstractTexture texture = mc.getTextureManager().getTexture(textureId);
 
 		int baseVertex = state.moonPhase.index() * 4;
 
@@ -155,23 +183,15 @@ public class ${JavaModName}SkyboxRenderer {
 		poseStack.popPose();
 	}
 
-	public static void renderCustomSkybox(LevelTerrainRenderContext event, PoseStack poseStack, Identifier textureId) {
-		initBuffers();
+	public static void renderCustomSkybox(AbstractTexture texture) {
 		Minecraft mc = Minecraft.getInstance();
 
-		Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
-		modelViewStack.pushMatrix();
-		modelViewStack.mul(poseStack.last().pose());
-		Matrix4f modelViewMatrix = new Matrix4f(modelViewStack);
-		modelViewStack.popMatrix();
-
 		GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms()
-			.writeTransform(modelViewMatrix);
+			.writeTransform(RenderSystem.getModelViewMatrixCopy());
 
 		GpuTextureView color = mc.gameRenderer.mainRenderTarget().getColorTextureView();
 		GpuTextureView depth = mc.gameRenderer.mainRenderTarget().getDepthTextureView();
 		GpuBuffer indexBuffer = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).getBuffer(36);
-		AbstractTexture texture = mc.getTextureManager().getTexture(textureId);
 
 		try (RenderPass renderPass = RenderSystem.getDevice()
 				.createCommandEncoder()
